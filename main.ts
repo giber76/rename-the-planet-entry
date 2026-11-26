@@ -37,6 +37,10 @@ function main(): void {
   if (text.includes("\n")) {
     throw new Error("entry must be a single line");
   }
+  // A rename line is a complete statement: it must end with a period.
+  if (!text.endsWith(".")) {
+    throw new Error("entry must end with a period");
+  }
 
   const entryPath = join(outDir, "entry.txt");
   writeFileSync(entryPath, text, "utf8");
